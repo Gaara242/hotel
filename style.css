@@ -1,0 +1,59 @@
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #F5F5DC;
+            color: #333;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+        .hero-image {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .experience-card {
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s ease;
+        }
+        .experience-card:hover {
+            transform: scale(1.03);
+        }
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .fade-in {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+        }
+        .gold-border {
+            border-color: #D4AF37;
+        }
+        .sage-bg {
+            background-color: #8A9A5B;
+        }
+        .pearl-bg {
+            background-color: #E5E4E2;
+        }
+        .teal-text {
+            color: #006E7F;
+        }
+        .gold-text {
+            color: #D4AF37;
+        }

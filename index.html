@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Écrin - Hôtel de Charme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-white bg-opacity-90 shadow-sm">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full flex items-center justify-center bg-teal-600 text-white mr-3">
+                        <i class="fas fa-leaf text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-serif gold-text">L'Écrin</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-teal-600 transition">Accueil</a>
+                    <a href="#rooms" class="text-gray-700 hover:text-teal-600 transition">Nos Chambres</a>
+                    <a href="#experiences" class="text-gray-700 hover:text-teal-600 transition">Expériences</a>
+                    <a href="#services" class="text-gray-700 hover:text-teal-600 transition">Services</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-teal-600 transition">Galerie</a>
+                    <a href="#contact" class="text-gray-700 hover:text-teal-600 transition">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-700 focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white py-4 px-6 shadow-lg">
+            <div class="flex flex-col space-y-4">
+                <a href="#home" class="text-gray-700 hover:text-teal-600 transition">Accueil</a>
+                <a href="#rooms" class="text-gray-700 hover:text-teal-600 transition">Nos Chambres</a>
+                <a href="#experiences" class="text-gray-700 hover:text-teal-600 transition">Expériences</a>
+                <a href="#services" class="text-gray-700 hover:text-teal-600 transition">Services</a>
+                <a href="#gallery" class="text-gray-700 hover:text-teal-600 transition">Galerie</a>
+                <a href="#contact" class="text-gray-700 hover:text-teal-600 transition">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-image h-screen flex items-center justify-center text-center text-white pt-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-3xl mx-auto fade-in">
+                <h1 class="text-4xl md:text-6xl font-serif mb-6">Un havre de paix loin de l'agitation</h1>
+                <p class="text-xl md:text-2xl mb-8">Réveil au chant des oiseaux, draps en lin égyptien... Une escapade où le temps s'arrête.</p>
+                <button onclick="openBookingModal()" class="px-8 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-full text-lg font-medium transition shadow-lg">
+                    Voir les disponibilités
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 pearl-bg">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Bienvenue à L'Écrin</h2>
+                <p class="text-lg md:text-xl mb-8">Nichée au cœur d'un écrin de verdure, notre maison d'hôtes allie élégance discrète et confort absolu. Avec seulement 12 chambres et suites, nous offrons une expérience personnalisée où chaque détail compte.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white p-8 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-3">Ambiance Unique</h3>
+                    <p class="text-gray-600">Décoration soignée mêlant design contemporain et pièces anciennes pour une atmosphère chaleureuse.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-concierge-bell text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-3">Service Personnalisé</h3>
+                    <p class="text-gray-600">Notre équipe dévouée anticipe vos moindres désirs pour rendre votre séjour inoubliable.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-md text-center fade-in">
+                    <div class="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-utensils text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-3">Saveurs Locales</h3>
+                    <p class="text-gray-600">Produits du terroir transformés avec passion par notre chef pour des petits-déjeuners gourmands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Nos Chambres & Suites</h2>
+                <p class="text-lg md:text-xl mb-8">Chaque espace a été conçu comme un cocon de bien-être, où le luxe se vit sans ostentation.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <!-- Room Filters -->
+            <div class="flex justify-center mb-12 space-x-4 fade-in">
+                <button class="px-4 py-2 border border-teal-600 text-teal-600 rounded-full hover:bg-teal-600 hover:text-white transition">Toutes</button>
+                <button class="px-4 py-2 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-100 transition">Romantique</button>
+                <button class="px-4 py-2 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-100 transition">Familiale</button>
+                <button class="px-4 py-2 border border-gray-300 text-gray-600 rounded-full hover:bg-gray-100 transition">Suite</button>
+            </div>
+            
+            <!-- Room Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="room-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 fade-in">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-serif">Chambre Jardin</h3>
+                            <span class="text-teal-600 font-medium">À partir de 220€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Chambre lumineuse ouvrant sur notre jardin paysager, avec terrasse privative.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 ml-2">(24 avis)</span>
+                        </div>
+                        <button onclick="openBookingModal()" class="w-full py-2 border border-teal-600 text-teal-600 rounded hover:bg-teal-600 hover:text-white transition">
+                            Réserver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Room 2 -->
+                <div class="room-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 fade-in">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1566669437685-b9e6e5b8e483?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-serif">Suite Panoramique</h3>
+                            <span class="text-teal-600 font-medium">À partir de 350€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Vaste suite avec vue imprenable sur la vallée, baignoire balnéo et dressing.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 ml-2">(18 avis)</span>
+                        </div>
+                        <button onclick="openBookingModal()" class="w-full py-2 border border-teal-600 text-teal-600 rounded hover:bg-teal-600 hover:text-white transition">
+                            Réserver
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Room 3 -->
+                <div class="room-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 fade-in">
+                    <div class="h-64 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-serif">Chambre du Puits</h3>
+                            <span class="text-teal-600 font-medium">À partir de 190€</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Charme authentique avec poutres apparentes et mobilier d'époque restauré.</p>
+                        <div class="flex items-center mb-4">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 ml-2">(32 avis)</span>
+                        </div>
+                        <button onclick="openBookingModal()" class="w-full py-2 border border-teal-600 text-teal-600 rounded hover:bg-teal-600 hover:text-white transition">
+                            Réserver
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-in">
+                <a href="#" class="inline-block px-6 py-3 border border-teal-600 text-teal-600 rounded-full hover:bg-teal-600 hover:text-white transition">
+                    Voir toutes nos chambres
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Section -->
+    <section class="parallax h-96 flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1519046904884-53103b34b206?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+        <div class="text-center text-white px-6">
+            <h2 class="text-3xl md:text-4xl font-serif mb-4">Une expérience à part</h2>
+            <p class="text-xl mb-6">Découvrez notre sélection d'activités exclusives pour enrichir votre séjour</p>
+            <a href="#experiences" class="inline-block px-6 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-full transition">
+                Explorer
+            </a>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiences" class="py-20 pearl-bg">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Expériences Mémorables</h2>
+                <p class="text-lg md:text-xl mb-8">Nous concevons des moments uniques qui marqueront votre mémoire.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Experience 1 -->
+                <div class="experience-card h-80 rounded-lg relative overflow-hidden fade-in" style="background-image: url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-serif mb-2">Dégustation Privée</h3>
+                            <p class="text-white mb-3">Découverte des vins du domaine avec notre sommelier.</p>
+                            <span class="inline-block px-3 py-1 bg-teal-600 text-white rounded-full text-sm">Sur réservation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 2 -->
+                <div class="experience-card h-80 rounded-lg relative overflow-hidden fade-in" style="background-image: url('https://images.unsplash.com/photo-1544169085-d8e3fd54cd93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-serif mb-2">Randonnée Guidée</h3>
+                            <p class="text-white mb-3">Exploration des sentiers secrets de la région.</p>
+                            <span class="inline-block px-3 py-1 bg-teal-600 text-white rounded-full text-sm">Tous les matins</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Experience 3 -->
+                <div class="experience-card h-80 rounded-lg relative overflow-hidden fade-in" style="background-image: url('https://images.unsplash.com/photo-1544551763-46a013bb70d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+                    <div class="absolute inset-0 bg-black bg-opacity-40 flex items-end p-6">
+                        <div>
+                            <h3 class="text-white text-xl font-serif mb-2">Soin Spa Signature</h3>
+                            <p class="text-white mb-3">Rituel de bien-être aux huiles essentielles locales.</p>
+                            <span class="inline-block px-3 py-1 bg-teal-600 text-white rounded-full text-sm">90 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Nos Services Premium</h2>
+                <p class="text-lg md:text-xl mb-8">Des attentions raffinées pour sublimer votre séjour.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-coffee text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Petit-déjeuner Bio</h3>
+                    <p class="text-gray-600">Produits frais et maison servis dans votre chambre ou en terrasse.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-car text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Transferts Privés</h3>
+                    <p class="text-gray-600">Navette haut de gamme depuis la gare ou l'aéroport.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-spa text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Spa Privatif</h3>
+                    <p class="text-gray-600">Massages et soins dans l'intimité de votre suite.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="text-center fade-in">
+                    <div class="w-20 h-20 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-concierge-bell text-teal-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-serif mb-2">Conciergerie</h3>
+                    <p class="text-gray-600">Réservation de restaurants, activités et visites exclusives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 parallax" style="background-image: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif text-white mb-6">Ce que disent nos hôtes</h2>
+                <div class="w-24 h-1 bg-teal-600 mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Un véritable coup de cœur ! L'attention portée aux détails et la qualité du service sont exceptionnelles. Nous reviendrons sans hésiter."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 bg-cover bg-center mr-4" style="background-image: url('https://randomuser.me/api/portraits/women/44.jpg');"></div>
+                        <div>
+                            <h4 class="font-serif">Sophie L.</h4>
+                            <p class="text-sm text-gray-500">Paris, France</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Le spa est divin et les petits-déjeuners sont un régal. L'endroit idéal pour se ressourcer en amoureux. Merci pour ce moment de grâce."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 bg-cover bg-center mr-4" style="background-image: url('https://randomuser.me/api/portraits/men/32.jpg');"></div>
+                        <div>
+                            <h4 class="font-serif">Thomas B.</h4>
+                            <p class="text-sm text-gray-500">Bruxelles, Belgique</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card p-8 rounded-lg fade-in">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Le charme discret de cet hôtel et la gentillesse du personnel ont rendu notre séjour inoubliable. La suite panoramique est tout simplement magique."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full bg-gray-300 bg-cover bg-center mr-4" style="background-image: url('https://randomuser.me/api/portraits/women/68.jpg');"></div>
+                        <div>
+                            <h4 class="font-serif">Élodie R.</h4>
+                            <p class="text-sm text-gray-500">Genève, Suisse</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Galerie d'Ambiance</h2>
+                <p class="text-lg md:text-xl mb-8">Quelques instants volés à la magie de L'Écrin.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1932&q=80');"></div>
+                <div class="h-48 bg-cover bg-center rounded-lg fade-in" style="background-image: url('https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 pearl-bg">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center fade-in">
+                <h2 class="text-3xl md:text-4xl font-serif mb-6">Nous Contacter</h2>
+                <p class="text-lg md:text-xl mb-8">Une question, une demande particulière ? Notre équipe se tient à votre disposition.</p>
+                <div class="w-24 h-1 bg-teal-600 mx-auto mb-12"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <h3 class="text-xl font-serif mb-6">Informations</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt text-teal-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Adresse</h4>
+                                <p class="text-gray-600">12 Rue des Mbemba, 700 Pointe Noir, Congo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-phone-alt text-teal-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Téléphone</h4>
+                                <p class="text-gray-600">+242 1 23 45 67 89</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-teal-100 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-envelope text-teal-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-gray-600">contact@lecrin-hotel.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="font-serif mb-4">Suivez-nous</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center hover:bg-teal-700 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center hover:bg-teal-700 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center hover:bg-teal-700 transition">
+                                <i class="fab fa-pinterest-p"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <h3 class="text-xl font-serif mb-6">Envoyer un message</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <input type="text" placeholder="Votre nom" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Votre email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                        </div>
+                        <div>
+                            <input type="text" placeholder="Sujet" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                        </div>
+                        <div>
+                            <textarea placeholder="Votre message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-2 bg-teal-600 text-white rounded hover:bg-teal-700 transition">
+                            Envoyer
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="mt-12 fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2624.9916256937595!2d2.292292615638578!3d48.85837007928746!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e66e2964e34e2d%3A0x8ddca9ee380ef7e0!2sTour%20Eiffel!5e0!3m2!1sfr!2sfr!4v1623252617693!5m2!1sfr!2sfr" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-lg shadow-md"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-12 bg-teal-600 text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl font-serif mb-4">Recevez nos offres exclusives</h3>
+                <p class="mb-6">Abonnez-vous à notre newsletter pour être informé de nos dernières actualités et promotions.</p>
+                <form class="flex flex-col md:flex-row max-w-md mx-auto">
+                    <input type="email" placeholder="Votre email" class="px-4 py-2 rounded-l md:rounded-r-none mb-2 md:mb-0 flex-grow text-gray-800 focus:outline-none">
+                    <button type="submit" class="px-6 py-2 bg-teal-800 hover:bg-teal-900 rounded-r md:rounded-l-none transition">
+                        S'abonner
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center bg-teal-600 text-white mr-3">
+                            <i class="fas fa-leaf text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-serif gold-text">L'Écrin</span>
+                    </div>
+                    <p class="text-gray-400">Un havre de paix où luxe et simplicité se rencontrent pour créer des souvenirs inoubliables.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif mb-4">Navigation</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition">Accueil</a></li>
+                        <li><a href="#rooms" class="text-gray-400 hover:text-white transition">Nos Chambres</a></li>
+                        <li><a href="#experiences" class="text-gray-400 hover:text-white transition">Expériences</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif mb-4">Informations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Mentions légales</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">CGV</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Politique de confidentialité</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Plan du site</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-serif mb-4">Contact</h4>
+                    <address class="not-italic text-gray-400">
+                        12 Rue des Mbemba<br>
+                        700 Pointe-Noir, Congo<br>
+                        Tél: +242 1 23 45 67 89<br>
+                        Email: contact@lecrin-hotel.com
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 L'Écrin - Hôtel de Charme. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg w-full max-w-2xl mx-4 overflow-hidden">
+            <div class="flex justify-between items-center bg-teal-600 text-white p-4">
+                <h3 class="text-xl font-serif">Réserver votre séjour</h3>
+                <button onclick="closeBookingModal()" class="text-white hover:text-gray-200">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <form>
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Date d'arrivée</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Date de départ</label>
+                            <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Adultes</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4+</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Enfants</label>
+                            <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                                <option>0</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3+</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 mb-2">Type de chambre</label>
+                        <select class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:border-teal-600">
+                            <option>Chambre Jardin</option>
+                            <option>Chambre du Puits</option>
+                            <option>Suite Panoramique</option>
+                            <option>Suite Prestige</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button type="submit" class="px-6 py-2 bg-teal-600 text-white rounded hover:bg-teal-700 transition">
+                            Vérifier la disponibilité
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Call Button -->
+    <div class="md:hidden fixed bottom-6 right-6">
+        <a href="tel:+33123456789" class="w-14 h-14 bg-teal-600 rounded-full flex items-center justify-center text-white shadow-lg hover:bg-teal-700 transition">
+            <i class="fas fa-phone-alt text-xl"></i>
+        </a>
+    </div>
+
+    <script src="./script.js">
+    </script>
+</body>
+</html>
